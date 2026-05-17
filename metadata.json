@@ -1,0 +1,6 @@
+{
+  "name": "MD Property",
+  "description": "Modern & Professional Real Estate Marketplace with premium UI/UX, property management, and agent networking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "property": {
+      "title": "Property",
+      "description": "A real estate listing",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Listing headline" },
+        "description": { "type": "string", "description": "Full description" },
+        "price": { "type": "number", "description": "Price in IDR" },
+        "location": { "type": "string", "description": "City or area" },
+        "address": { "type": "string", "description": "Full street address" },
+        "type": { "type": "string", "enum": ["house", "apartment", "land", "villa"], "description": "Property type" },
+        "status": { "type": "string", "enum": ["sale", "rent"], "description": "Transaction type" },
+        "bedrooms": { "type": "number", "description": "Number of bedrooms" },
+        "bathrooms": { "type": "number", "description": "Number of bathrooms" },
+        "landSize": { "type": "number", "description": "Land size in m2" },
+        "buildingSize": { "type": "number", "description": "Building size in m2" },
+        "images": { "type": "array", "description": "List of image URLs" },
+        "agentId": { "type": "string", "description": "ID of the agent" },
+        "features": { "type": "array", "description": "List of features like 'Pool', 'Garden'" },
+        "virtualTourUrl": { "type": "string", "description": "URL for 360 tour" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "price", "location", "type", "status", "agentId"]
+    },
+    "agent": {
+      "title": "Agent",
+      "description": "Real estate professional",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "photo": { "type": "string" },
+        "rating": { "type": "number" },
+        "bio": { "type": "string" }
+      },
+      "required": ["name", "email", "phone"]
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "description": "User's favorite properties",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "propertyId": { "type": "string" }
+      },
+      "required": ["userId", "propertyId"]
+    }
+  },
+  "firestore": {
+    "properties": {
+      "schema": "property",
+      "description": "Collection of all property listings"
+    },
+    "agents": {
+      "schema": "agent",
+      "description": "Collection of real estate agents"
+    },
+    "users/{userId}/wishlist": {
+      "schema": "wishlist",
+      "description": "User-specific wishlist items"
+    }
+  }
+}
